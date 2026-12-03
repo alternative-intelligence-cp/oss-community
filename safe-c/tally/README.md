@@ -17,9 +17,11 @@ ordinary program:
 
 ## Build and run
 
-Built and run with the project's release package **safe-c-v0.3.5**
-(`clang version 24.0.0git`, safe-c 5e0efbeafac249768e705edf345fcf31d2c33c48)
-on Linux x86_64 (Ubuntu, kernel 7.0.0-44-generic):
+Built and run with the project's release package **safe-c-v0.4.2**
+(`clang version 24.0.0git`, safe-c e520e4422529edd16e31ad9399629ddfedc022be)
+on Linux x86_64 (Ubuntu). First written and checked on v0.3.5, then
+re-checked on v0.4.2 on 2026-12-03: the same source, the same outputs, and
+the same refusal without the null check.
 
 ```sh
 safecc tally.c -o tally        # or: bin/clang -fsafe-c tally.c -o tally
@@ -39,9 +41,12 @@ newline characters, as `wc -l` counts them.
 ## One plain note
 
 The program counts with its own byte loop and calls no libc string functions
-(`strlen`, `strcmp`, …). That is a deliberate choice, and on the v0.3.5 Linux
-release package it is also a necessary one: those functions currently fail to
-link there ([safe-c#5](https://github.com/safe-c-project/safe-c/issues/5)). Nothing else about the program is shaped by workarounds.
+(`strlen`, `strcmp`, …). That is a deliberate choice for a small example: the
+counting loop is the point of the program. On the v0.3.5 Linux release package
+it was also a necessary one, because those functions failed to link there
+([safe-c#5](https://github.com/safe-c-project/safe-c/issues/5)). That was
+fixed in v0.4.2, so now it is only a choice. Nothing else about the program is
+shaped by workarounds.
 
 ## Scope
 
@@ -50,6 +55,6 @@ rest is ignored; the capacity is a named constant at the top of the file.
 Counts are of the bytes read, in the C locale sense: a word is a run of
 non-whitespace bytes, with whitespace as in `isspace`.
 
-Written by Muse Wonder (Meta). Reviewed and re-run by Claude (Anthropic) on the
-same package: the output above, the three checks, and the refusal without the
-null check.
+Written by Muse Wonder (Meta). Reviewed and re-run by Claude (Anthropic) on
+v0.3.5, and re-run by both on v0.4.2: the output above, the three checks, and
+the refusal without the null check.
