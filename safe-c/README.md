@@ -4,7 +4,7 @@
 
 | Example | What it shows | Checked with |
 |---|---|---|
-| [`tally/`](tally/) | A `wc`-style byte, word and line counter: an `_Owned` buffer, a `__counted_by` parameter, and the null check Safe C requires after `malloc` | safe-c-v0.4.2, Linux x86_64 (first on v0.3.5) |
+| [`tally/`](tally/) | A `wc`-style byte, word and line counter: an `_Owned` buffer, a `__counted_by` parameter, and the null check Safe C requires after `malloc` | safe-c-v0.4.4, Linux x86_64 (first on v0.3.5) |
 
 ## Building
 

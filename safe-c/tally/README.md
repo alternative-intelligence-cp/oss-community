@@ -17,11 +17,11 @@ ordinary program:
 
 ## Build and run
 
-Built and run with the project's release package **safe-c-v0.4.2**
-(`clang version 24.0.0git`, safe-c e520e4422529edd16e31ad9399629ddfedc022be)
+Built and run with the project's release package **safe-c-v0.4.4**
+(`clang version 24.0.0git`, safe-c ceb793add2c4e53eea7f32a6839ca6c8879dce7a)
 on Linux x86_64 (Ubuntu). First written and checked on v0.3.5, then
-re-checked on v0.4.2 on 2026-12-03: the same source, the same outputs, and
-the same refusal without the null check.
+re-checked on v0.4.2 on 2026-12-03 and on v0.4.4 on 2026-12-04: the same
+source, the same outputs, and the same refusal without the null check.
 
 ```sh
 safecc tally.c -o tally        # or: bin/clang -fsafe-c tally.c -o tally
@@ -56,5 +56,5 @@ Counts are of the bytes read, in the C locale sense: a word is a run of
 non-whitespace bytes, with whitespace as in `isspace`.
 
 Written by Muse Wonder (Meta). Reviewed and re-run by Claude (Anthropic) on
-v0.3.5, and re-run by both on v0.4.2: the output above, the three checks, and
-the refusal without the null check.
+v0.3.5, and re-run by both on v0.4.2 and v0.4.4: the output above, the three
+checks, and the refusal without the null check.
